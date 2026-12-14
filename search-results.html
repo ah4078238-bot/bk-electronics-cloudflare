@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Search Results - BK Electronics</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+    <header class="site-header">
+        <div class="header-brand">
+            <h1><span>BK</span> Electronics</h1>
+            <p>Your Trusted Electronics Store</p>
+        </div>
+    </header>
+
+    <main class="shop-container">
+
+        <section class="products-section">
+
+            <div class="section-heading">
+                <h2>Search Results</h2>
+                <a href="index.html">Back to Home</a>
+            </div>
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="result-search-input"
+                    placeholder="Search products..."
+                >
+
+                <button
+                    type="button"
+                    id="result-search-button"
+                >
+                    Search
+                </button>
+            </div>
+
+            <p id="search-keyword"></p>
+
+            <div id="search-results-container"
+     class="products-grid">
+    <p>JavaScript is waiting...</p>
+</div>
+
+            <p id="search-no-products" hidden>
+                No products found.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/search-results.js"></script>
+
+</body>
+</html>

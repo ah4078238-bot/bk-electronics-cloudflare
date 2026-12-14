@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <title>BK Electronics - Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        /* ADMIN LOGIN */
+
+        .admin-login {
+            max-width: 420px;
+            margin: 35px auto;
+            padding: 22px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(0,0,0,.08);
+        }
+
+        .admin-login h2 {
+            margin-top: 0;
+            color: #101827;
+        }
+
+        .admin-login input {
+            width: 100%;
+            box-sizing: border-box;
+            margin: 8px 0 16px;
+            padding: 13px;
+            border: 1px solid #dce3ed;
+            border-radius: 8px;
+        }
+
+        .admin-login button,
+        .logout-button {
+            width: 100%;
+            padding: 13px;
+            border: 0;
+            border-radius: 8px;
+            background: #174b83;
+            color: white;
+            font-weight: bold;
+        }
+
+        #login-error {
+            color: #dc2626;
+            font-size: 13px;
+        }
+
+        .logout-button {
+            background: #dc2626;
+            margin: 15px 0;
+        }
+
+        /* PRODUCT IMAGES */
+
+        .image-preview {
+            display: none;
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            background: #f3f5f9;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+            margin-top: 10px;
+            padding: 5px;
+        }
+
+        .admin-product-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background: #f3f5f9;
+            border-radius: 8px;
+            margin: 5px;
+        }
+
+        .image-help {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        .gallery-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .gallery-preview-item {
+            min-width: 0;
+            padding: 8px;
+            background: #f3f5f9;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+        }
+
+        .gallery-preview-item img {
+            display: block;
+            width: 100%;
+            height: 115px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 6px;
+        }
+
+        .gallery-preview-item p {
+            margin: 7px 0 0;
+            font-size: 11px;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .gallery-count {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #174b83;
+        }
+
+        .image-size-info {
+            margin: 10px 0;
+            padding: 10px;
+            background: #172033;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        /* CATEGORY MANAGEMENT */
+
+        #admin-categories {
+            height: 200px !important;
+            max-height: 200px !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 3px !important;
+            padding: 5px !important;
+            margin: 0 !important;
+            border: 1px solid #dce3ed !important;
+            border-radius: 7px !important;
+            background: #f8fafc !important;
+            box-sizing: border-box !important;
+            overscroll-behavior: contain;
+        }
+
+        #admin-categories .category-card {
+            background: #fff !important;
+            border: 1px solid #dce3ed !important;
+            border-radius: 5px !important;
+            padding: 4px 7px !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        #admin-categories .category-card h3 {
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+            line-height: 1.3 !important;
+        }
+
+        #admin-categories .category-card div {
+            gap: 3px !important;
+            margin-top: 3px !important;
+        }
+
+        #admin-categories .category-card span {
+            padding: 2px 5px !important;
+            margin: 0 !important;
+            font-size: 10px !important;
+            line-height: 1.2 !important;
+        }
+
+        /* PRODUCT MANAGEMENT */
+
+        .products-section > h3 {
+            margin: 7px 0 4px !important;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        #product-form input,
+        #product-form select,
+        #product-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            margin: 8px 0 16px;
+            padding: 12px;
+            border: 1px solid #dce3ed;
+            border-radius: 8px;
+        }
+
+        #product-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .product-card input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 6px 0 12px;
+            padding: 10px;
+            border: 1px solid #dce3ed;
+            border-radius: 7px;
+        }
+
+        .product-card button {
+            margin: 5px 5px 10px 0;
+            padding: 10px 13px;
+            border: 0;
+            border-radius: 7px;
+            background: #174b83;
+            color: white;
+            font-weight: 600;
+        }
+
+        .product-card button:disabled {
+            opacity: .6;
+        }
+
+        .product-card {
+            margin-bottom: 15px;
+            padding: 14px;
+            background: white;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+        }
+
+        .product-gallery-thumbnails {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 10px 0;
+        }
+
+        .product-gallery-thumbnails img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            background: #f3f5f9;
+            border: 1px solid #dce3ed;
+            border-radius: 7px;
+            padding: 3px;
+        }
+
+        /* ADMIN MENU */
+
+        .admin-menu {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin: 12px 0 18px;
+        }
+
+        .admin-menu button {
+            padding: 12px 7px;
+            border: 1px solid #dce3ed;
+            border-radius: 8px;
+            background: #fff;
+            color: #174b83;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .admin-menu button.active {
+            background: #174b83;
+            color: #fff;
+            border-color: #174b83;
+        }
+
+        /* ==========================================
+           FACEBOOK ADVERTISEMENT
+           LANDSCAPE ONLY - 1200 x 630
+        ========================================== */
+
+        .ad-form {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .ad-form select {
+            width: 100%;
+            box-sizing: border-box;
+            margin: 8px 0 16px;
+            padding: 12px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            background: #fff;
+        }
+        .ad-form input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 14px;
+}
+
+        /* PRODUCT INFORMATION PREVIEW */
+
+        .ad-preview {
+            width: 100%;
+            max-width: 520px;
+            margin: 14px auto;
+            overflow: hidden;
+            border: 1px solid #dce3ed;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(16,24,39,.08);
+        }
+
+        .ad-preview img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: #f3f5f9;
+        }
+
+        .ad-preview-content {
+            padding: 13px;
+        }
+
+        .ad-preview-content h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            color: #101827;
+            overflow-wrap: anywhere;
+        }
+
+        .ad-preview-content p {
+            margin: 6px 0;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .ad-preview-price {
+            color: #15803d !important;
+            font-size: 18px !important;
+            font-weight: 700;
+        }
+
+        /* GENERATE AND SHARE BUTTONS */
+
+        .ad-generate-button,
+        .ad-share-button {
+            display: block;
+            width: 100%;
+            max-width: 520px;
+            box-sizing: border-box;
+            margin: 12px auto;
+            padding: 13px 16px;
+            border: 0;
+            border-radius: 9px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .ad-generate-button {
+            background: #F85606;
+        }
+
+        .ad-share-button {
+            background: #1877f2;
+        }
+
+        .ad-generate-button:disabled,
+        .ad-share-button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        /* GENERATED LANDSCAPE POSTER */
+
+        .ad-generated-image {
+            display: block;
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            aspect-ratio: 1200 / 630;
+            object-fit: contain;
+            box-sizing: border-box;
+            margin: 16px auto;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+            background: #f3f5f9;
+            box-shadow: 0 4px 18px rgba(16,24,39,.12);
+        }
+
+        #ad-status {
+            max-width: 520px;
+            margin: 10px auto;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 480px) {
+
+            .ad-preview,
+            .ad-generated-image,
+            .ad-generate-button,
+            .ad-share-button {
+                max-width: 100%;
+            }
+
+            .ad-generated-image {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1200 / 630;
+                object-fit: contain;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .gallery-preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1>BK Electronics</h1>
+        <p>Admin Dashboard</p>
+    </header>
+
+    <!-- ADMIN LOGIN -->
+
+    <main id="admin-login" class="shop-container">
+        <section class="admin-login">
+
+            <h2>Admin Login</h2>
+            <p>Sign in to manage your store.</p>
+
+            <form id="admin-login-form">
+
+                <label for="admin-email">Email Address</label>
+                <input
+                    type="email"
+                    id="admin-email"
+                    placeholder="Enter your email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="admin-password">Password</label>
+                <input
+                    type="password"
+                    id="admin-password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="login-button">
+                    Login
+                </button>
+
+                <p id="login-error" role="alert"></p>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- ADMIN DASHBOARD -->
+
+    <div id="admin-dashboard" hidden>
+
+        <main class="shop-container">
+
+            <button
+                type="button"
+                id="admin-logout"
+                class="logout-button"
+            >
+                Logout
+            </button>
+
+            <!-- ADMIN MENU -->
+
+            <nav class="admin-menu" aria-label="Admin menu">
+
+                <button
+                    type="button"
+                    class="active"
+                    data-admin-panel="categories-panel"
+                >
+                    Categories
+                </button>
+
+                <button
+                    type="button"
+                    data-admin-panel="products-panel"
+                >
+                    Products
+                </button>
+
+                <button
+                    type="button"
+                    data-admin-panel="facebook-ad-panel"
+                >
+                    Facebook Advertisement
+                </button>
+
+            </nav>
+
+            <!-- CATEGORY MANAGEMENT -->
+
+            <div id="categories-panel" class="admin-panel">
+
+                <section class="products-section">
+
+                    <h2>Category Management</h2>
+
+                    <form id="category-form">
+
+                        <label for="category-name">
+                            Category Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="category-name"
+                            placeholder="Enter category name"
+                            required
+                        >
+
+                        <label for="parent-category">
+                            Parent Category
+                        </label>
+
+                        <select id="parent-category">
+                            <option value="">Main Category</option>
+                        </select>
+
+                        <small class="image-help">
+                            Select Main Category to create a main category.
+                            Select an existing category to create a subcategory.
+                        </small>
+
+                        <button type="submit" id="save-category">
+                            Add Category
+                        </button>
+
+                    </form>
+
+                    <h3>All Categories</h3>
+
+                    <div id="admin-categories">
+                        <p>Loading categories...</p>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- PRODUCT MANAGEMENT -->
+
+            <div id="products-panel" class="admin-panel" hidden>
+
+                <section class="products-section">
+
+                    <h2>Add New Product</h2>
+
+                    <form id="product-form">
+
+                        <label for="product-name">Product Name</label>
+                        <input
+                            type="text"
+                            id="product-name"
+                            placeholder="Enter product name"
+                            required
+                        >
+
+                        <label for="product-brand">Brand</label>
+                        <input
+                            type="text"
+                            id="product-brand"
+                            placeholder="Enter brand name"
+                        >
+
+                        <label for="product-model">Model</label>
+                        <input
+                            type="text"
+                            id="product-model"
+                            placeholder="Enter model number"
+                        >
+
+                        <label for="product-warranty">Warranty</label>
+                        <input
+                            type="text"
+                            id="product-warranty"
+                            placeholder="Example: 1 Year Warranty"
+                        >
+
+                        <label for="product-category">Category</label>
+                        <select id="product-category" required>
+                            <option value="">Select Category</option>
+                        </select>
+
+                        <label for="product-mrp">
+                            MRP (Regular Price)
+                        </label>
+                        <input
+                            type="number"
+                            id="product-mrp"
+                            placeholder="Enter regular price"
+                            min="1"
+                            step="1"
+                            required
+                        >
+
+                        <label for="product-price">
+                            Selling Price
+                        </label>
+                        <input
+                            type="number"
+                            id="product-price"
+                            placeholder="Enter selling price"
+                            min="1"
+                            step="1"
+                            required
+                        >
+
+                        <label for="product-stock">
+                            Stock Quantity
+                        </label>
+                        <input
+                            type="number"
+                            id="product-stock"
+                            placeholder="Enter stock quantity"
+                            min="0"
+                            step="1"
+                            required
+                        >
+
+                        <label for="product-image-files">
+                            Choose Product Images (Maximum 5)
+                        </label>
+
+                        <input
+                            type="file"
+                            id="product-image-files"
+                            accept="image/jpeg,image/png,image/webp"
+                            multiple
+                        >
+
+                        <small class="image-help">
+                            Select up to 5 JPG, PNG or WebP images.
+                            Images will be compressed before upload.
+                        </small>
+
+                        <p
+                            id="gallery-image-count"
+                            class="gallery-count"
+                        >
+                            0 of 5 images selected
+                        </p>
+
+                        <div
+                            id="product-image-previews"
+                            class="gallery-preview-grid"
+                        ></div>
+
+                        <div
+                            id="gallery-image-size-info"
+                            class="image-size-info"
+                            hidden
+                        ></div>
+
+                        <label for="product-image">
+                            Or Enter Main Image URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="product-image"
+                            placeholder="Enter image URL"
+                        >
+
+                        <small class="image-help">
+                            If you select product images above, the first uploaded
+                            image will be used as the main product image.
+                        </small>
+
+                        <label for="product-description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="product-description"
+                            placeholder="Enter product description"
+                        ></textarea>
+
+                        <button type="submit" id="save-product">
+                            Save Product
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <section class="products-section">
+
+                    <h2>Manage Products</h2>
+
+                    <div id="admin-products">
+                        <p>No products added yet.</p>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- FACEBOOK ADVERTISEMENT -->
+
+            <div id="facebook-ad-panel" class="admin-panel" hidden>
+
+                <section class="products-section">
+
+                    <h2>Facebook Advertisement</h2>
+
+                    <p>
+                        Select a product to create an advertisement
+                        using its current store information.
+                    </p>
+
+                    <form id="facebook-ad-form" class="ad-form">
+
+<label for="ad-product-search">
+    Search Product
+</label>
+
+<input
+    type="search"
+    id="ad-product-search"
+    placeholder="Type product name to search..."
+    autocomplete="off"
+>
+
+<label for="ad-product-select">
+    Select Product
+</label>
+
+<select id="ad-product-select" required>
+    <option value="">Select a product</option>
+</select>
+
+                    </form>
+
+                    <h3>Advertisement Preview</h3>
+
+                    <div id="ad-preview" class="ad-preview">
+
+                        <img
+                            id="ad-preview-image"
+                            src=""
+                            alt="Product advertisement preview"
+                            hidden
+                        >
+
+                        <div class="ad-preview-content">
+
+                            <h3 id="ad-preview-title">
+                                Select a product
+                            </h3>
+
+                            <p id="ad-preview-text">
+                                Product information will appear here.
+                            </p>
+
+                            <p
+                                id="ad-preview-price"
+                                class="ad-preview-price"
+                            >
+                                Price will appear here
+                            </p>
+
+                            <p>BK Electronics</p>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="ad-generate-button"
+                        class="ad-generate-button"
+                        disabled
+                    >
+                        Generate Advertisement
+                    </button>
+
+                    <img
+                        id="ad-generated-image"
+                        class="ad-generated-image"
+                        alt="Generated BK Electronics landscape advertisement"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        id="ad-share-button"
+                        class="ad-share-button"
+                        disabled
+                    >
+                        Share on Facebook
+                    </button>
+
+                    <p id="ad-status" role="status"></p>
+
+                    <small class="image-help">
+                        Facebook will open its sharing window.
+                        You must confirm the post on Facebook.
+                    </small>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- ADMIN JAVASCRIPT -->
+
+    <script src="admin.js"></script>
+
+    <!-- ADMIN PANEL NAVIGATION -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuButtons =
+                document.querySelectorAll("[data-admin-panel]");
+
+            const panels =
+                document.querySelectorAll(".admin-panel");
+
+            menuButtons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const targetId =
+                        button.getAttribute("data-admin-panel");
+
+                    panels.forEach(function (panel) {
+                        panel.hidden = panel.id !== targetId;
+                    });
+
+                    menuButtons.forEach(function (item) {
+                        item.classList.toggle(
+                            "active",
+                            item === button
+                        );
+                    });
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

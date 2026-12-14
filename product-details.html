@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+
+    <title>Product Details - BK Electronics</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .details-page {
+            max-width: 1150px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .details-back {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: #174b83;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .details-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 25px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 3px 16px rgba(0,0,0,0.06);
+        }
+
+        .details-image-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 350px;
+            background: #f8f9fb;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .details-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+        }
+
+        .details-info {
+            min-width: 0;
+        }
+
+        .details-category {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 0 0 12px;
+            background: #edf4fc;
+            color: #174b83;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .details-info h1 {
+            margin: 0 0 15px;
+            color: #182333;
+            font-size: 25px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .details-price-box {
+            padding: 16px;
+            margin: 18px 0;
+            background: #fff8f1;
+            border-radius: 10px;
+        }
+
+        .details-price {
+            display: inline-block;
+            margin: 0;
+            color: #e66b13;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .details-old-price {
+            display: inline-block;
+            margin-left: 10px;
+            color: #888;
+            font-size: 15px;
+            text-decoration: line-through;
+        }
+
+        .details-discount {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 9px;
+            color: #fff;
+            background: #e74c3c;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .details-specifications {
+            margin: 20px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .details-spec-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .details-spec-label {
+            color: #777;
+            flex-shrink: 0;
+        }
+
+        .details-spec-value {
+            color: #222;
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .details-stock {
+            margin: 15px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .details-stock.available {
+            color: #16803c;
+        }
+
+        .details-stock.unavailable {
+            color: #d63031;
+        }
+
+        .details-description-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .details-description-box h2 {
+            margin: 0 0 15px;
+            padding-bottom: 10px;
+            color: #182333;
+            font-size: 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Product Description Formatting */
+        .details-description {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.9;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-break: normal;
+            text-align: left;
+        }
+
+        .details-description p {
+            margin: 0 0 12px;
+        }
+
+        .details-description ul,
+        .details-description ol {
+            margin: 10px 0 15px;
+            padding-left: 24px;
+        }
+
+        .details-description li {
+            margin-bottom: 7px;
+            padding-left: 3px;
+        }
+
+        .details-description strong {
+            color: #182333;
+            font-weight: 700;
+        }
+
+        .details-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .details-actions button {
+            flex: 1;
+            min-height: 48px;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .details-add-button {
+            background: #174b83;
+        }
+
+        .details-buy-button {
+            background: #e87518;
+        }
+
+        .details-actions button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .details-error {
+            padding: 20px;
+            color: #c0392b;
+            background: #fff0f0;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .details-page {
+                margin: 10px auto;
+                padding: 10px;
+            }
+
+            .details-card {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                padding: 14px;
+            }
+
+            .details-image-area {
+                min-height: 260px;
+            }
+
+            .details-image {
+                max-height: 300px;
+            }
+
+            .details-info h1 {
+                font-size: 21px;
+            }
+
+            .details-price {
+                font-size: 26px;
+            }
+
+            .details-description-box {
+                padding: 15px;
+            }
+
+            .details-description {
+                font-size: 14px;
+                line-height: 1.85;
+            }
+
+            .details-actions {
+                gap: 8px;
+            }
+
+            .details-actions button {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1>BK Electronics</h1>
+        <p>Your Trusted Electronics Store</p>
+    </header>
+
+    <main class="details-page">
+
+        <a href="index.html" class="details-back">
+            ← Back to Shopping
+        </a>
+
+        <div id="product-details-container">
+            <p>Loading product...</p>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/product-details.js"></script>
+
+</body>
+</html>
